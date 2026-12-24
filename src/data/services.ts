@@ -62,6 +62,15 @@ export const faqs = [
       "Web applications, SaaS products, AI agents, chatbots and workflow automation. I have worked on travel, hospitality, energy, public-sector, healthcare and finance projects.",
   },
   {
+    question: "Which technologies do you use?",
+    answer:
+      "React, Next.js and TypeScript for the interface, Node.js and Express for the APIs, and MySQL, PostgreSQL or MongoDB for the data. I use n8n for workflow automation.",
+  },
+  {
+    question: "Can I hire you full time or for one project?",
+    answer: "Either. I am available for full-time software engineering roles and for freelance client projects.",
+  },
+  {
     question: "Can you work with clients outside India?",
     answer:
       "Yes. I am based in Ahmedabad and have worked on products for the UK, the US and Australia, as well as India.",

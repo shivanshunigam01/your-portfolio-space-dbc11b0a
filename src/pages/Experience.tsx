@@ -8,7 +8,7 @@ import { SITE } from "@/data/siteConfig";
 const Experience = () => (
   <>
     <div className="wrap pb-16 pt-16 sm:pb-24 sm:pt-24">
-      <h1 className="t-page">Experience</h1>
+      <h1 className="t-page t-page-in">Software engineering experience</h1>
       <p className="lead mt-5">
         3+ years of software development for travel, hospitality, energy and public-sector platforms, after freelance AI
         training work.
@@ -42,12 +42,12 @@ const Experience = () => (
                   {featuredProjects
                     .filter((p) => j.projects.includes(p.slug))
                     .map((p) => (
-                      <li key={p.slug}>
+                      <li key={p.slug} className="reveal">
                         <Link to={`/projects/${p.slug}`} className="lit group block overflow-hidden rounded-2xl text-white" style={{ "--c": p.color } as CSSProperties}>
                           <span className="t-item block px-5 pb-4 pt-5 font-bold">{p.name}</span>
                           <img
                             src={`/work/${p.image.base}-640.webp`}
-                            alt=""
+                            alt={p.image.alt}
                             width={640}
                             height={400}
                             loading="lazy"

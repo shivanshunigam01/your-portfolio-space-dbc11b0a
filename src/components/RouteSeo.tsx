@@ -1,13 +1,13 @@
 import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
 import { SITE } from "@/data/siteConfig";
-import { absoluteUrl, jsonLdFor, resolvePage } from "@/lib/seo";
+import { absoluteUrl, jsonLdFor, resolvePage, shareImage } from "@/lib/seo";
 
 /** Title, description, canonical address, social preview and structured data for each page. */
 export function RouteSeo() {
   const page = resolvePage(useLocation().pathname);
   const url = absoluteUrl(page.path);
-  const image = absoluteUrl(SITE.ogImage);
+  const image = shareImage(page.path);
 
   if (page.noindex) {
     return (
@@ -31,14 +31,14 @@ export function RouteSeo() {
       <meta property="og:url" content={url} />
       <meta property="og:title" content={page.title} />
       <meta property="og:description" content={page.description} />
-      <meta property="og:image" content={image} />
+      <meta property="og:image" content={image.url} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content={`${SITE.name}, ${SITE.role}`} />
+      <meta property="og:image:alt" content={image.alt} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={page.title} />
       <meta name="twitter:description" content={page.description} />
-      <meta name="twitter:image" content={image} />
+      <meta name="twitter:image" content={image.url} />
       <script type="application/ld+json">{jsonLdFor(page.path)}</script>
     </Helmet>
   );

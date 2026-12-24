@@ -1,4 +1,5 @@
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
+import { Effects } from "./components/Effects";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import { RouteSeo } from "./components/RouteSeo";
@@ -14,9 +15,12 @@ import Services from "./pages/Services";
 import Skills from "./pages/Skills";
 
 /** The router and HelmetProvider are supplied by main.tsx (browser) and entry-server.tsx (build). */
-const App = () => (
+const App = () => {
+  const location = useLocation();
+  return (
   <>
     <ScrollToTop />
+    <Effects />
     <RouteSeo />
     <a
       href="#main-content"
@@ -25,7 +29,8 @@ const App = () => (
       Skip to main content
     </a>
     <Navbar />
-    <main id="main-content">
+    {/* "default" is the first page loaded, which shows at once. Later pages fade in. */}
+    <main id="main-content" key={location.pathname} className={location.key === "default" ? undefined : "page-in"}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/projects" element={<Projects />} />
@@ -40,6 +45,7 @@ const App = () => (
     </main>
     <Footer />
   </>
-);
+  );
+};
 
 export default App;

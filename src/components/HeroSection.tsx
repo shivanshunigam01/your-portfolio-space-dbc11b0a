@@ -38,14 +38,18 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="relative isolate flex -mt-16 min-h-[100svh] items-end overflow-hidden bg-background">
+    <section
+      data-fx
+      className="glow relative isolate flex -mt-16 min-h-[100svh] items-end overflow-hidden bg-background [--glow-size:34rem] [--glow:hsl(var(--lamp)/0.2)]"
+    >
+      <div className="hero-media absolute inset-0 -z-20">
       <img
         src="/hero-poster.webp"
         alt=""
         width={1280}
         height={720}
         {...{ fetchpriority: "high" }}
-        className="absolute inset-0 -z-20 h-full w-full object-cover object-[78%_30%]"
+        className="absolute inset-0 h-full w-full object-cover object-[78%_30%]"
       />
       {load && (
         <video
@@ -58,11 +62,12 @@ const HeroSection = () => {
           aria-hidden
           tabIndex={-1}
           onPlaying={() => setPlaying(true)}
-          className={`absolute inset-0 -z-20 h-full w-full object-cover object-[78%_30%] transition-opacity duration-700 ${
+          className={`absolute inset-0 h-full w-full object-cover object-[78%_30%] transition-opacity duration-700 ${
             playing ? "opacity-100" : "opacity-0"
           }`}
         />
       )}
+      </div>
       <div
         aria-hidden
         className="absolute inset-0 -z-10 bg-gradient-to-t from-background from-5% via-background/70 via-45% to-background/10"

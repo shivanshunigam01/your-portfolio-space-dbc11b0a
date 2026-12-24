@@ -32,7 +32,7 @@ const Contact = () => {
   return (
     <div className="wrap grid gap-14 pb-20 pt-16 sm:pb-32 sm:pt-24 lg:grid-cols-2 lg:gap-20">
       <div>
-        <h1 className="t-page lg:text-[clamp(3.5rem,6vw,5.75rem)]">Contact me</h1>
+        <h1 className="t-page t-page-in lg:text-[clamp(3.5rem,6vw,5.75rem)]">Contact me</h1>
         <p className="lead mt-5">
           I am available for full-time roles and client projects. I usually reply within 24 hours.
         </p>

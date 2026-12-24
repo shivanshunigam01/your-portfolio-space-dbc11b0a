@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import type { FeaturedProject } from "@/data/projects";
 import { BrowserFrame } from "@/components/BrowserFrame";
@@ -7,6 +7,7 @@ import { ProjectImage } from "@/components/ProjectImage";
 function ProjectPanel({ project }: { project: FeaturedProject }) {
   return (
     <article
+      data-fx
       className="lit group grid overflow-hidden rounded-3xl text-white lg:min-h-[min(41rem,calc(100svh-9rem))] lg:grid-cols-[5fr_7fr]"
       style={{ "--c": project.color } as CSSProperties}
     >
@@ -42,7 +43,7 @@ function ProjectPanel({ project }: { project: FeaturedProject }) {
         <div className="shot-tilt absolute left-6 top-2 w-[112%] origin-top-left sm:left-10 lg:left-0 lg:top-14 lg:w-[54rem]">
           <BrowserFrame
             url={project.url}
-            className="transition-transform duration-500 ease-out group-hover:-translate-x-3 group-hover:-translate-y-3"
+            className="tilt"
           >
             <ProjectImage image={project.image} sizes="(min-width: 1024px) 864px, 105vw" className="h-auto w-full" />
           </BrowserFrame>
@@ -53,8 +54,38 @@ function ProjectPanel({ project }: { project: FeaturedProject }) {
 }
 
 export function ProjectDeck({ projects }: { projects: FeaturedProject[] }) {
+  const list = useRef<HTMLUListElement>(null);
+
+  // A panel shrinks and dims a little as the next one slides over it.
+  useEffect(() => {
+    const ul = list.current;
+    if (!ul || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const stacked = window.matchMedia("(min-width: 1200px) and (min-height: 700px)");
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const items = Array.from(ul.children) as HTMLElement[];
+      const tops = items.map((li) => li.getBoundingClientRect().top);
+      items.forEach((li, i) => {
+        const covered = stacked.matches && i < items.length - 1 ? 1 - (tops[i + 1] - tops[i]) / li.offsetHeight : 0;
+        li.style.setProperty("--cover", Math.min(Math.max(covered, 0), 1).toFixed(3));
+      });
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
   return (
-    <ul className="deck space-y-6 lg:space-y-10">
+    <ul ref={list} className="deck space-y-6 lg:space-y-10">
       {projects.map((p, i) => (
         <li key={p.slug} style={{ "--i": i } as CSSProperties}>
           <ProjectPanel project={p} />

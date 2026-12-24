@@ -5,7 +5,7 @@ import { clientProjects, featuredProjects } from "@/data/projects";
 const Projects = () => (
   <>
     <div className="wrap pb-20 pt-16 sm:pb-28 sm:pt-24 lg:pb-36">
-      <h1 className="t-page">Projects</h1>
+      <h1 className="t-page t-page-in">Full-stack web projects</h1>
       <p className="lead mt-5">
         Travel booking, rooftop solar, resort bookings, environmental permits, AI governance, migration and online shopping.
         Open a project to see what it does and the part I built.
@@ -19,16 +19,16 @@ const Projects = () => (
 
     <section className="paper band">
       <div className="wrap">
-        <h2 className="t-section">More client websites</h2>
+        <h2 className="rise t-section">More client websites</h2>
         <p className="lead mt-4">Websites, online stores and platforms for businesses in India and Australia. Each link opens the live site.</p>
         <ul className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {clientProjects.map((p) => (
-            <li key={p.name}>
+            <li key={p.name} className="reveal">
               <a href={p.url} target="_blank" rel="noopener" className="group block">
-                <span className="block overflow-hidden rounded-2xl shadow-[0_1.2rem_2.4rem_-1.2rem_rgb(10_32_36/0.45)]">
+                <span data-fx className="glow block overflow-hidden rounded-2xl shadow-[0_1.2rem_2.4rem_-1.2rem_rgb(10_32_36/0.45)]">
                   <img
                     src={`/work/${p.image}-640.webp`}
-                    alt=""
+                    alt={`${p.name} website home page`}
                     width={640}
                     height={290}
                     loading="lazy"

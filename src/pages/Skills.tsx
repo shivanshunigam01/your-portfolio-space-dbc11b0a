@@ -1,10 +1,11 @@
+import type { CSSProperties } from "react";
 import { ContactBand } from "@/components/ContactBand";
 import { skillGroups } from "@/data/skills";
 
 const Skills = () => (
   <>
     <div className="wrap pb-16 pt-16 sm:pb-24 sm:pt-24">
-      <h1 className="t-page">Skills</h1>
+      <h1 className="t-page t-page-in">Full-stack and AI skills</h1>
       <p className="lead mt-5">The tools I use, grouped by job, with where I have used them.</p>
 
     </div>
@@ -16,8 +17,8 @@ const Skills = () => (
             <h2 className="t-section">{g.name}</h2>
             <div>
               <ul className="flex flex-wrap gap-2.5">
-                {g.skills.map((s) => (
-                  <li key={s} className="rounded-xl bg-card px-4 py-2.5 text-lg font-semibold sm:text-xl">
+                {g.skills.map((s, i) => (
+                  <li key={s} style={{ "--i": i } as CSSProperties} className="chip rounded-xl bg-card px-4 py-2.5 text-lg font-semibold sm:text-xl">
                     {s}
                   </li>
                 ))}

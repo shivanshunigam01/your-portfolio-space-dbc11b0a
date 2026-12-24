@@ -13,6 +13,14 @@ const normalise = (pathname: string) => pathname.replace(/\/+$/, "") || "/";
 
 const projectAt = (path: string) => featuredProjects.find((p) => `/projects/${p.slug}` === path);
 
+/** Social preview picture, 1200 x 630. Each project has its own in public/og. */
+export function shareImage(path: string) {
+  const project = projectAt(path);
+  return project
+    ? { url: absoluteUrl(`/og/${project.slug}.jpg`), alt: `${project.name}, ${project.kind}, by ${SITE.name}` }
+    : { url: absoluteUrl(SITE.ogImage), alt: `${SITE.name}, ${SITE.role}` };
+}
+
 export function resolvePage(pathname: string): RouteMeta & { path: string } {
   const path = normalise(pathname);
   const meta = ROUTE_SEO[path] ?? projectAt(path)?.seo;

@@ -23,8 +23,10 @@ const ProjectDetail = () => {
               All projects
             </Link>
           </nav>
-          <h1 className="t-page mt-8">{p.name}</h1>
-          <p className="mt-3 text-xl font-semibold">{p.kind}</p>
+          <h1 className="mt-8">
+            <span className="t-page t-page-in block">{p.name}</span>{" "}
+            <span className="mt-4 block text-2xl font-semibold tracking-normal">{p.kind}</span>
+          </h1>
           <p className="mt-5 max-w-[42rem] text-lg text-white/90">{p.summary}</p>
           <a
             href={p.url}
@@ -39,8 +41,8 @@ const ProjectDetail = () => {
         </div>
       </header>
       <div className="paper flow-root">
-        <div className="wrap">
-          <BrowserFrame url={p.url} className="relative -mt-[clamp(6rem,24vw,22rem)]">
+        <div data-fx className="wrap relative">
+          <BrowserFrame url={p.url} className="tilt relative -mt-[clamp(6rem,24vw,22rem)]">
             <ProjectImage image={p.image} eager sizes="(min-width: 1408px) 1312px, 94vw" className="h-auto w-full" />
           </BrowserFrame>
         </div>
@@ -48,11 +50,11 @@ const ProjectDetail = () => {
       <div className="wrap band grid gap-12 lg:grid-cols-[1.8fr_1fr] lg:gap-20">
         <div className="space-y-12">
           <section>
-            <h2 className="t-section">What it does</h2>
+            <h2 className="rise t-section">What it does</h2>
             <p className="mt-4 max-w-[42rem] text-lg">{p.about}</p>
           </section>
           <section>
-            <h2 className="t-section">What I worked on</h2>
+            <h2 className="rise t-section">What I worked on</h2>
             <ul className="ticks mt-5 max-w-[42rem] space-y-3 text-lg">
               {p.work.map((w) => (
                 <li key={w}>{w}</li>

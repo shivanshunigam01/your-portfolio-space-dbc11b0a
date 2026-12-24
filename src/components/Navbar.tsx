@@ -89,6 +89,7 @@ const Navbar = () => {
           </Link>
         </nav>
       )}
+      <div aria-hidden className="progress absolute inset-x-0 bottom-0 h-[3px] origin-left bg-primary" />
     </header>
   );
 };

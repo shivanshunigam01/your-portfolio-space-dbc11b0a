@@ -5,7 +5,7 @@ import { faqs, services } from "@/data/services";
 const Services = () => (
   <>
     <div className="wrap pb-16 pt-16 sm:pb-24 sm:pt-24">
-      <h1 className="t-page max-w-[80rem] lg:text-[clamp(3.5rem,6.4vw,6.5rem)]">Full-stack development, AI agents and automation</h1>
+      <h1 className="t-page t-page-in max-w-[80rem] lg:text-[clamp(3.5rem,6.4vw,6.5rem)]">Full-stack development, AI agents and automation</h1>
       <p className="lead mt-5">
         For founders who need a product built, and businesses losing hours to manual work. I work with clients in India
         and abroad.
@@ -41,7 +41,7 @@ const Services = () => (
         <h2 className="t-section">Common questions</h2>
         <dl className="divide-y divide-border border-y border-border">
           {faqs.map((f) => (
-            <div key={f.question} className="py-6">
+            <div key={f.question} className="reveal py-6">
               <dt className="t-item font-bold">{f.question}</dt>
               <dd className="mt-2 max-w-[42rem] text-muted-foreground">{f.answer}</dd>
             </div>

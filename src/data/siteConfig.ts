@@ -40,9 +40,9 @@ export const ROUTE_SEO: Record<string, RouteMeta> = {
     description: SITE.description,
   },
   "/projects": {
-    title: "Projects | Shivanshu Nigam, Full-Stack Engineer",
+    title: "React, Next.js & Node.js Projects | Shivanshu Nigam",
     description:
-      "Travel booking, rooftop solar, resort bookings, AI governance and migration platforms. See what each product does and the part I built.",
+      "Web projects by Shivanshu Nigam: travel booking, rooftop solar, resort bookings, AI governance and online stores. See the part I built in each.",
   },
   "/services": {
     title: "Full-Stack, AI Agent & n8n Automation Services | S. Nigam",
@@ -50,7 +50,7 @@ export const ROUTE_SEO: Record<string, RouteMeta> = {
       "Hire a full-stack developer in India for web apps, SaaS products, AI agents, chatbots, n8n and WhatsApp automation, API integrations and deployment.",
   },
   "/experience": {
-    title: "Experience | Shivanshu Nigam, Software Engineer",
+    title: "Full-Stack Developer Experience | Shivanshu Nigam",
     description:
       "3+ years building travel, hospitality, energy and public-sector platforms at Travelodeal, 200OK Solutions and AHAsolar Technologies.",
   },

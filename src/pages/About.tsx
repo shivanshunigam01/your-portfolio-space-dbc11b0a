@@ -7,7 +7,7 @@ const About = () => (
   <>
     <div className="wrap grid items-end gap-12 pb-20 pt-16 sm:pb-28 sm:pt-24 lg:grid-cols-2 lg:gap-20">
       <div>
-        <h1 className="t-page lg:text-[clamp(3.5rem,6vw,5.75rem)]">About me</h1>
+        <h1 className="t-page t-page-in lg:text-[clamp(3rem,5.2vw,5rem)]">About Shivanshu Nigam</h1>
         <div className="mt-6 max-w-[42rem] space-y-5 text-lg">
           <p>
             I am Shivanshu Nigam, a full-stack software engineer in Ahmedabad, India. I build web products from first idea
@@ -50,7 +50,7 @@ const About = () => (
         <h2 className="t-section">Education</h2>
         <ul className="divide-y divide-border border-y border-border">
           {education.map((e) => (
-            <li key={e.degree} className="py-6">
+            <li key={e.degree} className="reveal py-6">
               <h3 className="t-item">{e.degree}</h3>
               <p className="mt-1">{e.school}</p>
               <p className="text-muted-foreground">

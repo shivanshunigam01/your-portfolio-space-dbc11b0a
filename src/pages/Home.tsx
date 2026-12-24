@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import HeroSection from "@/components/HeroSection";
 import { ContactBand } from "@/components/ContactBand";
+import { CountUp } from "@/components/CountUp";
 import { ClientWall } from "@/components/ClientWall";
 import { ProjectDeck } from "@/components/ProjectPanel";
 import { ServiceFlow } from "@/components/ServiceFlow";
@@ -21,7 +22,7 @@ const Figure = ({ figure, text, big = false }: { figure: string; text: string; b
   <div className="flex flex-col-reverse justify-end">
     <dt className={big ? "lead mt-4 text-foreground" : "mt-1 text-muted-foreground"}>{text}</dt>
     <dd className={big ? "t-page" : "t-section font-bold"} style={big ? { fontSize: "clamp(3.4rem, 1rem + 10vw, 9.5rem)" } : undefined}>
-      {figure}
+      <CountUp value={figure} />
     </dd>
   </div>
 );
@@ -44,7 +45,7 @@ const Home = () => (
 
       <section className="band wrap">
         <div className="mb-10 grid items-end gap-4 lg:mb-14 lg:grid-cols-2">
-          <h2 className="t-section">Featured projects</h2>
+          <h2 className="rise t-section">Featured projects</h2>
           <p className="lead">
             Live products for travellers, homeowners, resort guests and public services, with the part I built in each.
           </p>
@@ -55,7 +56,7 @@ const Home = () => (
 
     <section className="overflow-hidden pt-20 sm:pt-28 lg:pt-36">
       <div className="wrap mb-10 flex flex-wrap items-end justify-between gap-6 lg:mb-14">
-        <h2 className="t-section">More client websites</h2>
+        <h2 className="rise t-section">More client websites</h2>
         <Link to="/projects" className="btn btn-line">
           See all projects
         </Link>
@@ -66,7 +67,7 @@ const Home = () => (
     <section className="band">
       <div className="wrap">
         <div className="mb-10 grid items-end gap-6 lg:mb-14 lg:grid-cols-2">
-          <h2 className="t-section">What I can build for you</h2>
+          <h2 className="rise t-section">What I can build for you</h2>
           <div>
             <p className="lead">
               I offer AI and automation services as well as full-stack development, so one person can handle the whole
@@ -93,7 +94,7 @@ const Home = () => (
             height={800}
             loading="lazy"
             decoding="async"
-            className="w-full rounded-3xl"
+            className="reveal w-full rounded-3xl"
           />
           <p className="mt-6 text-lg">
             I have an MCA from Vellore Institute of Technology and 3+ years of experience on travel, hospitality, energy
@@ -104,10 +105,10 @@ const Home = () => (
           </Link>
         </div>
         <div>
-          <h2 className="t-section">Where I have worked</h2>
+          <h2 className="rise t-section">Where I have worked</h2>
           <ol className="mt-10 divide-y divide-border">
             {jobs.map((j) => (
-              <li key={j.company} className="py-8 first:pt-0">
+              <li key={j.company} className="reveal py-8 first:pt-0">
                 <h3 className="text-2xl sm:text-4xl">{j.company}</h3>
                 <p className="mt-3 text-lg">
                   <span className="font-semibold">{j.role}</span>, {j.period}

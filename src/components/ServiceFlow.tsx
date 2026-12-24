@@ -46,14 +46,15 @@ export function ServiceFlow() {
           return (
             <li
               key={s.id}
-              className="xl:absolute xl:left-[var(--x)] xl:top-[var(--y)] xl:h-[38%] xl:w-[30%]"
+              className="reveal xl:absolute xl:left-[var(--x)] xl:top-[var(--y)] xl:h-[38%] xl:w-[30%]"
               style={{ "--x": `${x}%`, "--y": `${y}%` } as CSSProperties}
             >
               <Link
                 to={`/services#${s.id}`}
-                className="group flex h-full flex-col rounded-2xl border-2 border-input bg-card p-6 transition-colors hover:border-primary hover:bg-secondary"
+                data-fx
+                className="glow group flex h-full flex-col rounded-2xl border-2 border-input bg-card p-6 transition-colors hover:border-primary hover:bg-secondary"
               >
-                <Icon aria-hidden className="h-8 w-8 shrink-0 text-lamp" strokeWidth={1.75} />
+                <Icon aria-hidden className="h-8 w-8 shrink-0 transition-transform duration-300 group-hover:scale-125 text-lamp" strokeWidth={1.75} />
                 <h3 className="t-item mt-4 group-hover:text-primary">{s.name}</h3>
                 <p className="mt-2 text-muted-foreground">{s.short}</p>
               </Link>
