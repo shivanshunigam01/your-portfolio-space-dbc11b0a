@@ -1,169 +1,103 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowRight, Download } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { HeroTypewriterHeadline } from "@/components/HeroTypewriterHeadline";
-import { HERO_VIDEO_SOURCES } from "@/data/heroVideos";
+import { HERO_VIDEO } from "@/data/heroVideos";
 import { SITE } from "@/data/siteConfig";
-import { cn } from "@/lib/utils";
-
-const CV_URL =
-  "https://drive.google.com/uc?export=download&id=14GSpMlwrVeJwUTsOtCt60HLvgSkqAYJj";
-
-const FALLBACK_MS = 12_000;
-
-type HeroSectionProps = {
-  /** Fires once the hero video can play; use to reveal content below the fold */
-  onVideoReady?: () => void;
-};
 
 /**
- * Full-viewport hero with video background. Video loads first; overlays and copy
- * fade in after the file is ready to play (with a timeout fallback).
+ * The text and poster are in the page from the first byte. The film is added
+ * afterwards, and skipped for people who prefer less motion or are saving data.
  */
-const HeroSection = ({ onVideoReady }: HeroSectionProps) => {
-  const videoRefs = useRef<Array<HTMLVideoElement | null>>([null, null]);
-  const unlocked = useRef(false);
-  const [videoReady, setVideoReady] = useState(false);
-  /** Which clip (0 or 1) is currently visible and playing */
-  const [activeLayer, setActiveLayer] = useState(0);
-
-  const unlock = useCallback(() => {
-    if (unlocked.current) return;
-    unlocked.current = true;
-    setVideoReady(true);
-    onVideoReady?.();
-  }, [onVideoReady]);
-
-  const advanceClip = useCallback(() => {
-    const next = activeLayer === 0 ? 1 : 0;
-    const cur = videoRefs.current[activeLayer];
-    const nxt = videoRefs.current[next];
-    cur?.pause();
-    if (nxt) {
-      nxt.currentTime = 0;
-      nxt.play().catch(() => {});
-    }
-    setActiveLayer(next);
-  }, [activeLayer]);
+const HeroSection = () => {
+  const video = useRef<HTMLVideoElement>(null);
+  const [load, setLoad] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    const el = videoRefs.current[0];
-    if (!el) return;
-    el.play().catch(() => {});
+    const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (saving || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const start = () => setLoad(true);
+    if (document.readyState === "complete") {
+      start();
+      return;
+    }
+    window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
   }, []);
 
-  useEffect(() => {
-    const t = window.setTimeout(unlock, FALLBACK_MS);
-    return () => window.clearTimeout(t);
-  }, [unlock]);
+  const toggle = () => {
+    const el = video.current;
+    if (!el) return;
+    if (el.paused) {
+      el.play().catch(() => {});
+      setPaused(false);
+    } else {
+      el.pause();
+      setPaused(true);
+    }
+  };
 
   return (
-    <section className="relative min-h-[100dvh] w-full max-w-[100vw] overflow-hidden bg-black">
-      {HERO_VIDEO_SOURCES.map((src, i) => (
+    <section className="relative isolate flex -mt-16 min-h-[100svh] items-end overflow-hidden bg-background">
+      <img
+        src="/hero-poster.webp"
+        alt=""
+        width={1280}
+        height={720}
+        {...{ fetchpriority: "high" }}
+        className="absolute inset-0 -z-20 h-full w-full object-cover object-[78%_30%]"
+      />
+      {load && (
         <video
-          key={src}
-          ref={(el) => {
-            videoRefs.current[i] = el;
-          }}
-          aria-hidden
-          src={src}
-          autoPlay={i === 0}
+          ref={video}
+          src={HERO_VIDEO}
+          autoPlay
           muted
+          loop
           playsInline
-          preload="auto"
-          className={cn(
-            "absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ease-out",
-            "scale-[1.08] sm:scale-100",
-            activeLayer === i ? "z-[2] opacity-100" : "z-[1] opacity-0",
-          )}
-          onLoadedData={() => {
-            if (i === activeLayer) {
-              videoRefs.current[i]?.play().catch(() => {});
-            }
-          }}
-          onCanPlayThrough={unlock}
-          onPlaying={unlock}
-          onEnded={() => {
-            if (i !== activeLayer) return;
-            advanceClip();
-          }}
+          aria-hidden
+          tabIndex={-1}
+          onPlaying={() => setPlaying(true)}
+          className={`absolute inset-0 -z-20 h-full w-full object-cover object-[78%_30%] transition-opacity duration-700 ${
+            playing ? "opacity-100" : "opacity-0"
+          }`}
         />
-      ))}
-
+      )}
       <div
-        className={cn(
-          "absolute inset-0 bg-black/60 transition-opacity duration-1000 ease-out sm:bg-black/55",
-          videoReady ? "opacity-100" : "opacity-0",
-        )}
         aria-hidden
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-background from-5% via-background/70 via-45% to-background/10"
       />
-      <div
-        className={cn(
-          "absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-black/40 transition-opacity duration-1000 ease-out",
-          "sm:bg-gradient-to-r sm:from-black/75 sm:via-black/40 sm:to-black/25",
-          videoReady ? "opacity-100" : "opacity-0",
-        )}
-        aria-hidden
-      />
-      <div
-        className={cn(
-          "absolute inset-0 bg-gradient-to-t from-background via-transparent to-black/30 transition-opacity duration-1000 ease-out",
-          videoReady ? "opacity-100" : "opacity-0",
-        )}
-        aria-hidden
-      />
-      <div
-        className={cn(
-          "relative z-10 flex min-h-[100dvh] items-center transition-opacity duration-1000 ease-out motion-reduce:transition-none",
-          "px-4 pt-[calc(4rem+env(safe-area-inset-top,0px))] pb-10 sm:px-6 sm:pt-20 lg:px-8",
-          videoReady ? "opacity-100" : "opacity-0",
-        )}
-      >
-        <div className="container mx-auto w-full min-w-0">
-          <div className="max-w-4xl text-left">
-            <div className="w-full min-w-0">
-              {videoReady ? (
-                <div className="animate-fade-in">
-                  <HeroTypewriterHeadline />
-                </div>
-              ) : (
-                <h1 className="text-[clamp(1.625rem,5.5vw+0.5rem,4.5rem)] font-bold leading-[1.12] tracking-tight text-transparent">
-                  &nbsp;
-                </h1>
-              )}
-            </div>
 
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[rgba(255,255,255,0.92)] drop-shadow-[0_2px_16px_rgba(0,0,0,0.55)] sm:mt-6 sm:text-lg md:text-xl lg:text-2xl">
-              {SITE.tagline}
-            </p>
-
-            <div className="mt-8 flex w-full max-w-md flex-col gap-3 sm:mt-10 sm:max-w-none sm:flex-row sm:items-center sm:gap-4">
-              <Button
-                size="lg"
-                asChild
-                className="btn-gradient h-12 w-full rounded-xl border-0 px-8 text-base font-semibold text-white shadow-glossy transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 sm:h-14 sm:w-auto sm:px-10"
-              >
-                <Link to="/contact">
-                  Get In Touch
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                asChild
-                className="h-12 w-full rounded-xl border-white/40 bg-white/10 px-8 text-base font-semibold text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/20 sm:h-14 sm:w-auto sm:px-10"
-              >
-                <a href={CV_URL} download target="_blank" rel="noopener noreferrer">
-                  <Download className="mr-2 h-5 w-5" />
-                  Download CV
-                </a>
-              </Button>
-            </div>
+      <div className="wrap pb-10 pt-32 sm:pb-14">
+        <h1>
+          <span className="hero-name block">Shivanshu Nigam</span>{" "}
+          <span className="t-section mt-6 block max-w-[46rem] sm:mt-8">builds web products and AI automation.</span>
+        </h1>
+        <div className="mt-6 grid items-end gap-8 lg:grid-cols-[1fr_auto]">
+          <p className="max-w-[38rem] text-lg sm:text-xl sm:leading-relaxed">
+            I am a full-stack software engineer in Ahmedabad, India. I work with React, Next.js, Node.js and n8n, from
+            the first screen to the production server.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link to="/projects" className="btn btn-main">
+              See my projects
+            </Link>
+            <a href={SITE.cv} download className="btn btn-line bg-background/60">
+              Download my CV
+            </a>
           </div>
         </div>
       </div>
+
+      {playing && (
+        <button
+          type="button"
+          onClick={toggle}
+          className="absolute right-5 top-20 rounded-lg sm:right-8 lg:right-12 bg-background/80 px-3 py-2 text-sm font-semibold hover:bg-background"
+        >
+          {paused ? "Play video" : "Pause video"}
+        </button>
+      )}
     </section>
   );
 };

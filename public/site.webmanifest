@@ -1,18 +1,14 @@
 {
-  "name": "Full Stack Developer Shivanshu Nigam",
+  "name": "Shivanshu Nigam",
   "short_name": "Shivanshu Nigam",
-  "description": "Full-stack development, WhatsApp business automations, AWS, DevOps, and technical growth solutions for startups and all sectors.",
+  "description": "Full-stack software engineer. Web products, AI agents and automation.",
   "start_url": "/",
-  "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
-  "lang": "en-IN",
+  "display": "browser",
+  "background_color": "#0a2024",
+  "theme_color": "#0a2024",
+  "lang": "en",
   "icons": [
-    {
-      "src": "/placeholder.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }

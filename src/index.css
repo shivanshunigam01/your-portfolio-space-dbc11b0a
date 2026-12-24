@@ -2,432 +2,294 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. */
-
 @layer base {
+  /* Petrol, mint and lamp amber: the colours of the LinkedIn cover and the hero film. */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 189 58% 9%;
+    --foreground: 168 31% 95%;
+    --card: 189 50% 13%;
+    --card-foreground: 168 31% 95%;
+    --popover: 189 50% 13%;
+    --popover-foreground: 168 31% 95%;
+    --primary: 160 68% 62%;
+    --primary-foreground: 189 70% 8%;
+    --secondary: 188 42% 18%;
+    --secondary-foreground: 168 31% 95%;
+    --muted: 188 42% 16%;
+    --muted-foreground: 176 18% 72%;
+    --accent: 188 42% 20%;
+    --accent-foreground: 168 31% 95%;
+    --destructive: 6 80% 68%;
+    --destructive-foreground: 189 70% 8%;
+    --border: 187 34% 25%;
+    --input: 184 22% 46%;
+    --ring: 160 68% 62%;
+    --lamp: 33 100% 70%;
+    --radius: 0.625rem;
+    color-scheme: dark;
+  }
 
+  /* Pale daylight sections between the dark ones. */
+  .paper {
+    --background: 158 32% 94%;
+    --foreground: 189 58% 9%;
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.75rem;
-
-    /* Enhanced Portfolio Colors - Vibrant & Modern */
-    --portfolio-primary: 268 83% 58%; /* Purple */
-    --portfolio-secondary: 217 91% 60%; /* Blue */
-    --portfolio-accent: 142 69% 58%; /* Green */
-    --portfolio-warning: 43 96% 56%; /* Yellow */
-    --portfolio-error: 0 84% 60%; /* Red */
-    --portfolio-success: 142 69% 58%; /* Green */
-    --portfolio-info: 199 89% 48%; /* Cyan */
-    --portfolio-pink: 330 81% 60%; /* Pink */
-    --portfolio-orange: 25 95% 53%; /* Orange */
-    --portfolio-indigo: 239 84% 67%; /* Indigo */
-
-    /* Gradient combinations */
-    --portfolio-gradient-primary: linear-gradient(
-      135deg,
-      hsl(268 83% 58%),
-      hsl(217 91% 60%)
-    );
-    --portfolio-gradient-secondary: linear-gradient(
-      135deg,
-      hsl(142 69% 58%),
-      hsl(199 89% 48%)
-    );
-    --portfolio-gradient-accent: linear-gradient(
-      135deg,
-      hsl(330 81% 60%),
-      hsl(25 95% 53%)
-    );
-    --portfolio-gradient-rainbow: linear-gradient(
-      135deg,
-      hsl(268 83% 58%),
-      hsl(217 91% 60%),
-      hsl(142 69% 58%),
-      hsl(25 95% 53%)
-    );
-    /* Enhanced Portfolio Colors - Vibrant & Modern */
-    --portfolio-primary: 268 83% 58%; /* Purple */
-    --portfolio-secondary: 217 91% 60%; /* Blue */
-    --portfolio-accent: 142 69% 58%; /* Green */
-    --portfolio-warning: 43 96% 56%; /* Yellow */
-    --portfolio-error: 0 84% 60%; /* Red */
-    --portfolio-success: 142 69% 58%; /* Green */
-    --portfolio-info: 199 89% 48%; /* Cyan */
-    --portfolio-pink: 330 81% 60%; /* Pink */
-    --portfolio-orange: 25 95% 53%; /* Orange */
-    --portfolio-indigo: 239 84% 67%; /* Indigo */
-    
-    /* Gradient combinations */
-    --portfolio-gradient-primary: linear-gradient(135deg, hsl(268 83% 58%), hsl(217 91% 60%));
-    --portfolio-gradient-secondary: linear-gradient(135deg, hsl(142 69% 58%), hsl(199 89% 48%));
-    --portfolio-gradient-accent: linear-gradient(135deg, hsl(330 81% 60%), hsl(25 95% 53%));
-    --portfolio-gradient-rainbow: linear-gradient(135deg, hsl(268 83% 58%), hsl(217 91% 60%), hsl(142 69% 58%), hsl(25 95% 53%));
+    --card-foreground: 189 58% 9%;
+    --primary: 173 90% 19%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 160 30% 87%;
+    --secondary-foreground: 189 58% 9%;
+    --muted: 160 26% 88%;
+    --muted-foreground: 189 24% 29%;
+    --border: 170 18% 78%;
+    --input: 184 16% 46%;
+    --ring: 173 90% 19%;
+    color-scheme: light;
   }
 
-  .dark {
-    --background: 240 33% 4%;
-    --foreground: 210 40% 98%;
-
-    --card: 240 28% 9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 240 28% 9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 240 33% 6%;
-
-    --secondary: 240 22% 14%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 240 20% 12%;
-    --muted-foreground: 215 18% 68%;
-
-    --accent: 260 30% 16%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 260 22% 20%;
-    --input: 260 22% 18%;
-    --ring: 268 83% 65%;
-
-    --radius: 1rem;
-
-    /* Dark mode portfolio colors - slightly adjusted for better contrast */
-    --portfolio-primary: 268 83% 65%;
-    --portfolio-secondary: 217 91% 65%;
-    --portfolio-accent: 142 69% 65%;
-    --portfolio-warning: 43 96% 65%;
-    --portfolio-pink: 330 81% 65%;
-    --portfolio-orange: 25 95% 60%;
-    --portfolio-indigo: 239 84% 72%;
+  .mint {
+    --background: 160 68% 62%;
+    --foreground: 189 70% 8%;
+    --primary: 189 70% 8%;
+    --primary-foreground: 0 0% 100%;
+    --muted-foreground: 189 60% 14%;
+    --border: 164 50% 45%;
+    --ring: 189 70% 8%;
   }
-}
 
-@layer base {
+  .paper,
+  .mint {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+
   * {
     @apply border-border;
   }
 
   html {
-    overflow-x: clip;
     -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
   }
 
   body {
     @apply bg-background text-foreground antialiased;
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
     overflow-x: clip;
-    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
-      Roboto, "Helvetica Neue", Arial, sans-serif;
-    line-height: 1.6;
-  }
-
-  #root {
-    overflow-x: clip;
-    min-height: 100dvh;
   }
 
   h1,
   h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-bold;
-    line-height: 1.2;
-    letter-spacing: -0.025em;
+  h3 {
+    font-stretch: 114%;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-wrap: balance;
   }
-}
 
-/* Enhanced animations with color transitions */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+  p,
+  li {
+    text-wrap: pretty;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  :focus-visible {
+    outline: 3px solid hsl(var(--ring));
+    outline-offset: 3px;
   }
-}
-
-@keyframes slideInFromLeft {
-  0% {
-    transform: translateX(-50px);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-@keyframes slideInFromRight {
-  0% { transform: translateX(50px); opacity: 0; }
-  100% { transform: translateX(0); opacity: 1; }
-}
-
-@keyframes colorShift {
-  0%, 100% { 
-    background: linear-gradient(135deg, hsl(268 83% 58%), hsl(217 91% 60%));
-  }
-  25% { 
-    background: linear-gradient(135deg, hsl(217 91% 60%), hsl(142 69% 58%));
-  }
-  50% { 
-    background: linear-gradient(135deg, hsl(142 69% 58%), hsl(25 95% 53%));
-  }
-  75% { 
-    background: linear-gradient(135deg, hsl(25 95% 53%), hsl(330 81% 60%));
-  }
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.6s ease-out;
-}
-
-.animate-slide-in-left {
-  animation: slideInFromLeft 0.8s ease-out;
-}
-
-.animate-slide-in-right {
-  animation: slideInFromRight 0.8s ease-out;
-}
-
-.animate-color-shift {
-  animation: colorShift 8s ease-in-out infinite;
-  background-size: 200% 200%;
-}
-
-/* Enhanced hover effects with colors */
-.hover-lift {
-  transition: all 0.3s ease;
-}
-
-.hover-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 48px hsl(268 83% 58% / 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
-.hover-glow {
-  transition: all 0.3s ease;
-}
-
-.hover-glow:hover {
-  box-shadow: 0 0 30px hsl(var(--portfolio-primary) / 0.3);
-}
-
-/* Enhanced text gradients */
-.gradient-text {
-  background: linear-gradient(
-    135deg,
-    hsl(var(--portfolio-primary)),
-    hsl(var(--portfolio-secondary))
-  );
-  background: linear-gradient(135deg, hsl(var(--portfolio-primary)), hsl(var(--portfolio-secondary)));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.gradient-text-rainbow {
-  background: linear-gradient(
-    135deg,
-    hsl(var(--portfolio-primary)),
-    hsl(var(--portfolio-secondary)),
-    hsl(var(--portfolio-accent)),
-    hsl(var(--portfolio-pink))
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  background-size: 200% 200%;
-  animation: colorShift 6s ease-in-out infinite;
-}
-
-/* Colorful section backgrounds */
-.bg-gradient-primary {
-  background: linear-gradient(
-    135deg,
-    hsl(var(--portfolio-primary) / 0.1),
-    hsl(var(--portfolio-secondary) / 0.1)
-  );
-}
-
-.bg-gradient-secondary {
-  background: linear-gradient(
-    135deg,
-    hsl(var(--portfolio-accent) / 0.1),
-    hsl(var(--portfolio-info) / 0.1)
-  );
-}
-
-.bg-gradient-accent {
-  background: linear-gradient(
-    135deg,
-    hsl(var(--portfolio-pink) / 0.1),
-    hsl(var(--portfolio-orange) / 0.1)
-  );
-}
-
-/* Enhanced section dividers with color */
-.gradient-text-rainbow {
-  background: linear-gradient(135deg, 
-    hsl(var(--portfolio-primary)), 
-    hsl(var(--portfolio-secondary)), 
-    hsl(var(--portfolio-accent)), 
-    hsl(var(--portfolio-pink))
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  background-size: 200% 200%;
-  animation: colorShift 6s ease-in-out infinite;
-}
-
-/* Colorful section backgrounds */
-.bg-gradient-primary {
-  background: linear-gradient(135deg, hsl(var(--portfolio-primary) / 0.1), hsl(var(--portfolio-secondary) / 0.1));
-}
-
-.bg-gradient-secondary {
-  background: linear-gradient(135deg, hsl(var(--portfolio-accent) / 0.1), hsl(var(--portfolio-info) / 0.1));
-}
-
-.bg-gradient-accent {
-  background: linear-gradient(135deg, hsl(var(--portfolio-pink) / 0.1), hsl(var(--portfolio-orange) / 0.1));
-}
-
-/* Enhanced section dividers with color */
-.section-divider {
-  border-bottom: 2px solid;
-  border-image: linear-gradient(
-      90deg,
-      hsl(var(--portfolio-primary)),
-      hsl(var(--portfolio-secondary)),
-      hsl(var(--portfolio-accent))
-    )
-    1;
-  border-bottom: 2px solid;
-  border-image: linear-gradient(90deg, 
-    hsl(var(--portfolio-primary)), 
-    hsl(var(--portfolio-secondary)), 
-    hsl(var(--portfolio-accent))
-  ) 1;
-}
-
-/* Colorful focus states */
-.focus-visible:focus-visible {
-  outline: 2px solid hsl(var(--portfolio-primary));
-  outline-offset: 2px;
-  box-shadow: 0 0 0 4px hsl(var(--portfolio-primary) / 0.2);
-}
-
-/* Colorful button variants */
-.btn-gradient {
-  background: linear-gradient(
-    135deg,
-    hsl(var(--portfolio-primary)),
-    hsl(var(--portfolio-secondary))
-  );
-  transition: all 0.3s ease;
-}
-
-.btn-gradient:hover {
-  background: linear-gradient(
-    135deg,
-    hsl(var(--portfolio-secondary)),
-    hsl(var(--portfolio-accent))
-  );
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px hsl(var(--portfolio-primary) / 0.3);
-  box-shadow: 0 0 0 4px hsl(var(--portfolio-primary) / 0.2);
-}
-
-/* Colorful button variants */
-.btn-gradient {
-  background: linear-gradient(135deg, hsl(var(--portfolio-primary)), hsl(var(--portfolio-secondary)));
-  transition: all 0.3s ease;
-}
-
-.btn-gradient:hover {
-  background: linear-gradient(135deg, hsl(var(--portfolio-secondary)), hsl(var(--portfolio-accent)));
-  transform: translateY(-2px);
-  box-shadow: 0 12px 40px hsl(var(--portfolio-primary) / 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 @layer components {
-  .premium-canvas {
-    @apply relative min-h-screen bg-background bg-premium-mesh bg-fixed;
+  .wrap {
+    @apply mx-auto w-full max-w-[88rem] px-5 sm:px-8 lg:px-12;
   }
 
-  .glass-panel {
-    @apply rounded-2xl border border-white/10 bg-black/35 shadow-glass backdrop-blur-2xl ring-1 ring-inset ring-white/10 sm:rounded-3xl;
+  .band {
+    @apply py-20 sm:py-28 lg:py-36;
   }
 
-  .glass-nav {
-    @apply border-white/10 bg-background/70 shadow-[0_4px_30px_rgba(0,0,0,0.35)] backdrop-blur-xl;
+  .t-page {
+    font-size: clamp(2.6rem, 1.2rem + 6.4vw, 7.25rem);
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.96;
   }
 
-  .glass-nav-transparent {
-    @apply border-transparent bg-black/20 backdrop-blur-xl;
+  .t-section {
+    font-size: clamp(2rem, 1.3rem + 3vw, 4rem);
+    letter-spacing: -0.03em;
+    line-height: 1.02;
   }
 
-  .glossy-outline {
-    @apply border border-white/25 bg-white/5 shadow-glass backdrop-blur-xl ring-1 ring-inset ring-white/10 transition-all duration-300
-      hover:border-white/40 hover:bg-white/10 hover:shadow-glow-soft;
+  .t-panel {
+    font-size: clamp(2.1rem, 1.3rem + 3vw, 4.25rem);
+    font-stretch: 120%;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
   }
 
-  .brand-gradient {
-    @apply bg-gradient-to-r from-white via-white to-portfolio-secondary bg-clip-text font-bold text-transparent;
+  .t-item {
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.65rem);
+    line-height: 1.25;
   }
 
-  .section-premium {
-    @apply relative border-b border-white/5 bg-gradient-to-b from-muted/40 via-background/80 to-background;
+  .lead {
+    @apply max-w-[38rem] text-muted-foreground;
+    font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.3rem);
+    line-height: 1.55;
   }
 
-  .section-pad {
-    @apply py-12 sm:py-16 lg:py-20;
+  .link {
+    @apply font-semibold text-primary underline decoration-primary/40 decoration-2 underline-offset-4 transition-colors hover:decoration-primary;
   }
 
-  .page-main {
-    @apply container mx-auto px-4 py-10 sm:py-16 lg:py-20;
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 py-3 text-center font-semibold leading-tight transition-colors;
   }
 
-  .page-title {
-    @apply text-3xl font-bold sm:text-4xl lg:text-5xl;
+  .btn-main {
+    @apply bg-primary text-primary-foreground hover:bg-foreground hover:text-background;
   }
 
-  .page-lead {
-    @apply text-base sm:text-lg lg:text-xl text-muted-foreground leading-relaxed;
+  .btn-line {
+    @apply border-2 border-foreground/40 text-foreground hover:border-foreground hover:bg-foreground/10;
+  }
+
+  .mint .btn-main:hover {
+    background-color: #fff;
+    color: hsl(var(--foreground));
+  }
+
+  /* The name, set as wide as the page. It opens from condensed to extended once, on load. */
+  .hero-name {
+    font-size: min(14.6vw, 9rem);
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 0.86;
+  }
+
+  /* Project deck: each panel slides over the one before it. */
+  .deck > li:has(:focus-visible) {
+    z-index: 10;
+  }
+
+  .shot {
+    box-shadow: 0 2.5rem 5rem -1.5rem rgb(0 0 0 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.12);
+  }
+
+  /* A panel in the project's colour (--c), lit from the corner where the screenshot sits. */
+  .lit {
+    --lit-from: 100% 100%;
+    background-color: var(--c);
+    background-image: radial-gradient(90% 60% at var(--lit-from), color-mix(in oklab, var(--c), white 38%), transparent 65%);
+  }
+
+  .canvas {
+    background-image: radial-gradient(hsl(var(--border)) 1.5px, transparent 1.5px);
+    background-size: 26px 26px;
+  }
+
+  .ticks > li {
+    @apply relative pl-6;
+  }
+
+  .ticks > li::before {
+    content: "";
+    @apply absolute left-0 top-[0.72em] h-[3px] w-3 bg-primary;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lit {
+    --lit-from: 100% 0%;
+    background-image: radial-gradient(90% 120% at var(--lit-from), color-mix(in oklab, var(--c), white 38%), transparent 62%),
+      linear-gradient(to top right, rgb(0 0 0 / 0.28), transparent 55%);
+  }
+
+  .hero-name {
+    font-size: min(9.05vw, 8.2rem);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1200px) and (min-height: 700px) {
+  .deck > li {
+    position: sticky;
+    top: calc(5rem + var(--i) * 0.6rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-name {
+    animation: open-out 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .pulse {
+    stroke-dasharray: 5 95;
+    animation: travel 3.2s linear infinite;
+  }
+
+  /* Movement tied to the reader's own scrolling. Browsers without support show the finished state. */
+  @supports (animation-timeline: view()) {
+    .shot-tilt {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes open-out {
+  from {
+    font-stretch: 62%;
+  }
+  to {
+    font-stretch: 125%;
+  }
+}
+
+@keyframes travel {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: perspective(1400px) translateY(5rem) rotateX(18deg) rotateY(-14deg);
+  }
+  to {
+    transform: perspective(1400px) translateY(0) rotateX(0) rotateY(0);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(4%);
+  }
+  to {
+    transform: translateX(-52%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

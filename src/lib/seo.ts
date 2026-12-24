@@ -1,216 +1,129 @@
-import { projects as PROJECTS } from "@/data/projects";
-import { SEO_FAQS } from "@/data/seoFaqs";
-import {
-  PUBLIC_ROUTES,
-  ROUTE_SEO,
-  SITE,
-  SITE_ORIGIN,
-  type RouteMeta,
-} from "@/data/siteConfig";
+import { education } from "@/data/experience";
+import { featuredProjects } from "@/data/projects";
+import { faqs, services } from "@/data/services";
+import { ROUTE_SEO, SITE, SITE_ORIGIN, type RouteMeta } from "@/data/siteConfig";
+import { skillGroups } from "@/data/skills";
 
-const FALLBACK_ORIGIN = SITE_ORIGIN;
+/** Every indexable page. Drives prerendering and the sitemap. */
+export const ALL_PATHS = [...Object.keys(ROUTE_SEO), ...featuredProjects.map((p) => `/projects/${p.slug}`)];
 
-export function getSiteUrl(): string {
-  const fromEnv = import.meta.env.VITE_SITE_URL?.trim().replace(/\/$/, "");
-  if (fromEnv) return fromEnv;
-  if (typeof window !== "undefined") return window.location.origin;
-  return FALLBACK_ORIGIN;
+export const absoluteUrl = (path: string) => `${SITE_ORIGIN}${path}`;
+
+const normalise = (pathname: string) => pathname.replace(/\/+$/, "") || "/";
+
+const projectAt = (path: string) => featuredProjects.find((p) => `/projects/${p.slug}` === path);
+
+export function resolvePage(pathname: string): RouteMeta & { path: string } {
+  const path = normalise(pathname);
+  const meta = ROUTE_SEO[path] ?? projectAt(path)?.seo;
+  if (meta) return { ...meta, path };
+  return { path, title: `Page not found | ${SITE.name}`, description: SITE.description, noindex: true };
 }
 
-export function absoluteUrl(path: string): string {
-  const base = getSiteUrl();
-  const p = path.startsWith("/") ? path : `/${path}`;
-  return `${base}${p}`;
-}
+const PERSON_ID = `${SITE_ORIGIN}/#person`;
+const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
 
-export function resolveRouteMeta(pathname: string): RouteMeta {
-  if (ROUTE_SEO[pathname]) return ROUTE_SEO[pathname];
+const person = {
+  "@type": "Person",
+  "@id": PERSON_ID,
+  name: SITE.name,
+  jobTitle: SITE.role,
+  description: SITE.description,
+  url: absoluteUrl("/"),
+  image: absoluteUrl(SITE.photo),
+  email: `mailto:${SITE.email}`,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: SITE.city,
+    addressRegion: SITE.region,
+    addressCountry: "IN",
+  },
+  alumniOf: education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.school })),
+  sameAs: [SITE.linkedin, SITE.github],
+  knowsAbout: skillGroups.flatMap((g) => g.skills).slice(0, 30),
+};
+
+const website = {
+  "@type": "WebSite",
+  "@id": WEBSITE_ID,
+  name: SITE.name,
+  url: absoluteUrl("/"),
+  inLanguage: "en",
+  publisher: { "@id": PERSON_ID },
+};
+
+function breadcrumbs(path: string, name: string) {
+  const items = [{ name: "Home", path: "/" }];
+  if (path.startsWith("/projects/")) items.push({ name: "Projects", path: "/projects" });
+  items.push({ name, path });
   return {
-    title: `Page not found | ${SITE.name}`,
-    description: SITE.defaultDescription,
-    noindex: true,
-  };
-}
-
-export function buildPersonJsonLd(origin: string) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: SITE.name,
-    jobTitle: [
-      "Full Stack Developer",
-      "Software Developer",
-      "Frontend Developer",
-      "Backend Developer",
-    ],
-    url: origin,
-    email: SITE.email,
-    telephone: SITE.phone,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: SITE.city,
-      addressCountry: SITE.country,
-    },
-    sameAs: [SITE.github, SITE.linkedin],
-    knowsAbout: [
-      ...SITE.services,
-      "React",
-      "Next.js",
-      "Node.js",
-      "TypeScript",
-      "AWS",
-      "DevOps",
-      "REST APIs",
-      "MySQL",
-      "Social media marketing integration",
-    ],
-  };
-}
-
-export function buildWebSiteJsonLd(origin: string) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: SITE.shortTitle,
-    url: origin,
-    description: SITE.defaultDescription,
-    inLanguage: "en-IN",
-    author: { "@type": "Person", name: SITE.name },
-  };
-}
-
-export function buildProjectsItemListJsonLd(origin: string) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: `${SITE.name} — Portfolio Projects`,
-    url: `${origin}/projects`,
-    numberOfItems: PROJECTS.length,
-    itemListElement: PROJECTS.map((p, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: p.title,
-      url: p.url,
-      description: p.description,
-    })),
-  };
-}
-
-export function buildBreadcrumbJsonLd(origin: string, pathname: string) {
-  const segments = pathname === "/" ? [] : pathname.split("/").filter(Boolean);
-  const crumbs = [{ name: "Home", item: origin }];
-  let acc = origin;
-  for (const seg of segments) {
-    acc += `/${seg}`;
-    const label = seg.charAt(0).toUpperCase() + seg.slice(1);
-    crumbs.push({ name: label, item: acc });
-  }
-  return {
-    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: crumbs.map((c, i) => ({
+    itemListElement: items.map((c, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: c.name,
-      item: c.item,
+      item: absoluteUrl(c.path),
     })),
   };
 }
 
-export function buildFaqJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: SEO_FAQS.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
+/** Structured data for one page. Everything here is also visible on that page. */
+export function jsonLdFor(path: string): string {
+  const graph: object[] = [person, website];
+  const project = projectAt(path);
+
+  if (project) {
+    graph.push(breadcrumbs(path, project.name), {
+      "@type": "CreativeWork",
+      name: `${project.name}: ${project.kind}`,
+      url: absoluteUrl(path),
+      image: absoluteUrl(`/work/${project.image.base}-${project.image.large}.webp`),
+      description: project.seo.description,
+      about: { "@type": "WebSite", name: project.name, url: project.url },
+      contributor: { "@id": PERSON_ID },
+      keywords: project.stack.join(", "),
+    });
+  } else if (path === "/projects") {
+    graph.push(breadcrumbs(path, "Projects"), {
+      "@type": "ItemList",
+      name: "Featured projects",
+      itemListElement: featuredProjects.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: p.name,
+        url: absoluteUrl(`/projects/${p.slug}`),
+      })),
+    });
+  } else if (path === "/services") {
+    graph.push(
+      breadcrumbs(path, "Services"),
+      ...services.map((s) => ({
+        "@type": "Service",
+        name: s.name,
+        description: s.description,
+        url: absoluteUrl(`/services#${s.id}`),
+        provider: { "@id": PERSON_ID },
+      })),
+      {
+        "@type": "FAQPage",
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
       },
-    })),
-  };
-}
-
-export function buildProfessionalServiceJsonLd(origin: string) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: `${SITE.name} — Full Stack & Software Development`,
-    url: origin,
-    description: SITE.defaultDescription,
-    areaServed: [
-      { "@type": "Country", name: "India" },
-      { "@type": "AdministrativeArea", name: "Gujarat" },
-    ],
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: SITE.city,
-      addressRegion: "Gujarat",
-      addressCountry: SITE.country,
-    },
-    serviceType: [
-      "Full Stack Developer",
-      "Software Developer",
-      "Frontend Developer",
-      "Backend Developer",
-      "AWS Cloud Deployment",
-      "DevOps",
-      "WhatsApp Business Automation",
-    ],
-    provider: {
-      "@type": "Person",
-      name: SITE.name,
-      url: origin,
-    },
-  };
-}
-
-export function buildProfilePageJsonLd(origin: string) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    name: SITE.defaultTitle,
-    url: origin,
-    mainEntity: {
-      "@type": "Person",
-      name: SITE.name,
-      jobTitle: "Full Stack Developer",
-    },
-  };
-}
-
-export function stringifyJsonLd(nodes: object[]): string {
-  if (nodes.length === 0) return "{}";
-  if (nodes.length === 1) return JSON.stringify(nodes[0]);
-  return JSON.stringify({
-    "@context": "https://schema.org",
-    "@graph": nodes.map((node) => {
-      const copy = { ...node } as Record<string, unknown> & { "@context"?: string };
-      delete copy["@context"];
-      return copy;
-    }),
-  });
-}
-
-export function jsonLdForPath(pathname: string, origin: string): object[] {
-  const base = [buildWebSiteJsonLd(origin), buildPersonJsonLd(origin)];
-  if (pathname === "/") {
-    return [
-      ...base,
-      buildProfilePageJsonLd(origin),
-      buildProfessionalServiceJsonLd(origin),
-      buildFaqJsonLd(),
-      buildProjectsItemListJsonLd(origin),
-    ];
+    );
+  } else if (path === "/about") {
+    graph.push(breadcrumbs(path, "About"), {
+      "@type": "ProfilePage",
+      url: absoluteUrl(path),
+      dateModified: SITE.updated,
+      mainEntity: { "@id": PERSON_ID },
+    });
+  } else if (path !== "/" && ROUTE_SEO[path]) {
+    graph.push(breadcrumbs(path, path.slice(1, 2).toUpperCase() + path.slice(2)));
   }
-  if (pathname === "/projects") {
-    return [...base, buildProjectsItemListJsonLd(origin), buildBreadcrumbJsonLd(origin, pathname)];
-  }
-  if (ROUTE_SEO[pathname]) {
-    return [...base, buildBreadcrumbJsonLd(origin, pathname)];
-  }
-  return base;
-}
 
-export { PUBLIC_ROUTES, SITE };
+  // "<" is escaped so page text can never close the script tag.
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+}

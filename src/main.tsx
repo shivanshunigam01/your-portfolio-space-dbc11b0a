@@ -1,13 +1,18 @@
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { HelmetProvider } from "react-helmet-async";
+import { BrowserRouter } from "react-router-dom";
 import App from "./App.tsx";
-import { HERO_VIDEO_PRELOAD } from "./data/heroVideos";
 import "./index.css";
 
-const heroPreload = HERO_VIDEO_PRELOAD;
-const link = document.createElement("link");
-link.rel = "preload";
-link.as = "video";
-link.href = heroPreload;
-document.head.appendChild(link);
+const root = document.getElementById("root")!;
+const app = (
+  <HelmetProvider>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </HelmetProvider>
+);
 
-createRoot(document.getElementById("root")!).render(<App />);
+// Built pages already contain their HTML. In development the root is empty.
+if (root.firstElementChild) hydrateRoot(root, app);
+else createRoot(root).render(app);

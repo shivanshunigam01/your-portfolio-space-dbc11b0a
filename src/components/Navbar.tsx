@@ -1,124 +1,95 @@
-import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
-import { Button } from './ui/button';
-
-const SCROLL_SOLID_THRESHOLD = 40;
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { Menu, X } from "lucide-react";
+import { NAV_ITEMS, SITE } from "@/data/siteConfig";
 
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const location = useLocation();
-  const isHome = location.pathname === '/';
-  const useSolidBar = !isHome || isScrolled;
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
-    const onScroll = () => {
-      setIsScrolled(window.scrollY > SCROLL_SOLID_THRESHOLD);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [location.pathname]);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const overFilm = pathname === "/" && !scrolled && !open;
 
   useEffect(() => {
-    setIsOpen(false);
-  }, [location.pathname]);
-
-  const navItems = [
-    { name: 'Home', path: '/' },
-    { name: 'About', path: '/about' },
-    { name: 'Experience', path: '/experience' },
-    { name: 'Projects', path: '/projects' },
-    { name: 'Skills', path: '/skills' },
-    { name: 'Contact', path: '/contact' },
-  ];
-
-  const isActive = (path: string) => location.pathname === path;
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <nav
-      aria-label="Primary"
-      className={`fixed top-0 left-0 right-0 z-50 border-b pt-[env(safe-area-inset-top,0px)] transition-all duration-300 ${
-        useSolidBar ? 'glass-nav border-border/50' : 'glass-nav-transparent'
+    <header
+      className={`sticky top-0 z-50 text-foreground transition-colors duration-300 ${
+        overFilm ? "bg-transparent" : "bg-background/90 backdrop-blur-lg"
       }`}
     >
-      <div className="container mx-auto px-3 sm:px-4">
-        <div className="flex items-center justify-between gap-2 h-14 sm:h-16">
-          {/* Logo */}
-          <Link
-            to="/"
-            className="brand-gradient min-w-0 truncate text-base sm:text-xl"
-          >
-            Shivanshu Nigam
+      <div className="wrap flex h-16 items-center justify-between gap-6">
+        <Link to="/" className="text-lg font-bold tracking-tight" style={{ fontStretch: "114%" }}>
+          {SITE.name}
+        </Link>
+
+        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
+          {NAV_ITEMS.map((item) => (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              className={({ isActive }) =>
+                `border-b-2 py-1 text-base transition-colors ${
+                  isActive
+                    ? "border-primary text-foreground"
+                    : "border-transparent text-foreground/80 hover:text-foreground"
+                }`
+              }
+            >
+              {item.name}
+            </NavLink>
+          ))}
+          <Link to="/contact" className="btn btn-main min-h-10 px-4 py-2 text-base">
+            Contact me
           </Link>
+        </nav>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                to={item.path}
-                className={`text-sm font-medium transition-colors duration-200 ${
-                  isActive(item.path)
-                    ? 'text-portfolio-primary'
-                    : 'text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                {item.name}
-              </Link>
-            ))}
-            <Button 
-              asChild 
-              className="btn-gradient rounded-xl border-0 text-white shadow-glossy hover:brightness-110"
-            >
-              <Link to="/contact">Hire Me</Link>
-            </Button>
-          </div>
-
-          {/* Mobile menu button */}
-          <div className="md:hidden">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setIsOpen(!isOpen)}
-            >
-              {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </Button>
-          </div>
-        </div>
-
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <div className="md:hidden">
-            <div className="glass-panel mt-2 max-h-[min(70dvh,calc(100dvh-5rem))] overflow-y-auto overscroll-contain px-2 pt-2 pb-3 space-y-1 sm:px-3">
-              {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  to={item.path}
-                  className={`block px-3 py-2 text-base font-medium transition-colors duration-200 rounded-md ${
-                    isActive(item.path)
-                      ? 'text-portfolio-primary bg-accent'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-accent'
-                  }`}
-                  onClick={() => setIsOpen(false)}
-                >
-                  {item.name}
-                </Link>
-              ))}
-              <div className="px-3 py-2">
-                <Button 
-                  asChild 
-                  className="btn-gradient w-full rounded-xl border-0 text-white shadow-glossy"
-                >
-                  <Link to="/contact">Hire Me</Link>
-                </Button>
-              </div>
-            </div>
-          </div>
-        )}
+        <button
+          type="button"
+          className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-lg lg:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X aria-hidden /> : <Menu aria-hidden />}
+        </button>
       </div>
-    </nav>
+
+      {open && (
+        <nav id="mobile-menu" aria-label="Main" className="wrap border-t border-border pb-6 pt-2 lg:hidden">
+          {NAV_ITEMS.map((item) => (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              className={({ isActive }) =>
+                `block py-3 text-lg font-semibold ${isActive ? "text-primary" : "text-foreground"}`
+              }
+            >
+              {item.name}
+            </NavLink>
+          ))}
+          <Link to="/contact" className="btn btn-main mt-3 w-full">
+            Contact me
+          </Link>
+        </nav>
+      )}
+    </header>
   );
 };
 
